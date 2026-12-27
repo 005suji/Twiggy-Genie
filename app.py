@@ -20,7 +20,7 @@ def yes(v): return str(v).lower() in ("true","1","yes")
 ALIAS={"nut":{"peanut","tree_nut"},"tree nut":{"tree_nut"},"milk":{"dairy"},"lactose":{"dairy"},"wheat":{"gluten"},"soya":{"soy"},"prawn":{"shellfish"},"seafood":{"shellfish"}}
 def norm(a): return a.strip().lower().rstrip("s")
 def expand(xs): return set().union(*[ALIAS.get(norm(x),{norm(x)}) for x in xs])
-def load(n): return json.loads((Path(os.getenv("DATA_DIR",ROOT/"data"))/n).read_text())
+def load(n): return json.loads((Path(os.getenv("DATA_DIR",ROOT))/n).read_text())
 R={str(need(r,"id","restaurant_id")):r for r in load("restaurants.json")}
 D={str(need(d,"id","dish_id")):d for d in load("dishes.json")}
 USERS,TOKENS,CARTS,CONF,ORDERS={},{},{},{},{}
