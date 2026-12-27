@@ -19,7 +19,7 @@ Built but not verified: multi-turn chat edits, clarifying question, over ₹2,00
 Not built: database, automated test suite, streaming replies, pushed live tracking (the page polls instead).
 
 ## Evals
-`python evals.py <url>` runs the sample intents. **Not yet run with a real model, so there are no results.**
+`python evals.py <url>` runs the sample intents. A partial run on the live app completed 4 of 40 intents: 2 passed (3, 4), 2 failed (1, 2), with no allergen, diet or budget violations recorded. It then stopped because the model could not be reached. The required 25 intents have not been run.
 
 ## AI usage log
 Claude (Anthropic) wrote the application code, web page, eval script and these documents from the brief. The author deployed it on Render and Vercel, configured the model key and tested it by hand.
